@@ -14,3 +14,20 @@ venv/
 env/
 .idea/
 .vscode/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+Thumbs.db
+
+# Testing/coverage
+coverage/
+
+# Additional env variants
+.env.production
+.env.development
+
+# Editor swap files
+*.swp
