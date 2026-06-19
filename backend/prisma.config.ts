@@ -2,9 +2,11 @@ import { defineConfig } from '@prisma/config';
 import dotenv from 'dotenv';
 import path from 'path';
 
-dotenv.config({ path: path.resolve(__dirname, '../.env') });
+// Load environment variables from the current directory's .env file
+dotenv.config({ path: path.join(__dirname, '.env') });
 
 export default defineConfig({
-    earlyAccess: true,
-    // Schema configuration is implicitly handled or define explicit URL access if needed
+    datasource: {
+        url: process.env.DATABASE_URL
+    }
 });

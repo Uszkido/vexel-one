@@ -11,8 +11,5 @@
             "src": "/(.*)",
             "dest": "src/server.ts"
         }
-    ],
-    "env": {
-        "JWT_SECRET": "your-super-secret-key-change-this-in-production"
-    }
+    ]
 }

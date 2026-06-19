@@ -63,6 +63,7 @@ model Organization {
   swarms             Swarm[]
   digitalTwin        DigitalTwin?
   anomalies          SystemAnomaly[]
+  workflows            Workflow[]
   
   // 10 Expansion Features
   voiceIdentities      VoiceIdentity[]
@@ -165,16 +166,18 @@ model Task {
 
 // Workflows
 model Workflow {
-  id          String   @id @default(cuid())
-  name        String
-  definition  Json     // Visual graph definition
-  active      Boolean  @default(true)
-  creatorId   String
-  creator     User     @relation(fields: [creatorId], references: [id])
-  projectId   String?
-  project     Project? @relation(fields: [projectId], references: [id])
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id             String       @id @default(cuid())
+  name           String
+  definition     Json         // Visual graph definition
+  active         Boolean      @default(true)
+  creatorId      String
+  creator        User         @relation(fields: [creatorId], references: [id])
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  projectId      String?
+  project        Project?     @relation(fields: [projectId], references: [id])
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
 }
 
 // Marketplace
